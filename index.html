@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#6E5034">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Lost in the Storybook World: Golden Harvest</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cellipse cx='24' cy='25' rx='11' ry='17' transform='rotate(22 24 25)' fill='%23E8A92A' stroke='%2322314F' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+<script>
+/* pengaman ringan: tanpa klik kanan, salin, potong, dan Ctrl+U. Kotak nama tetap bisa diketik. */
+(function () {
+  function cegah(e) { var t = e.target; if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA')) return; e.preventDefault(); }
+  ['contextmenu', 'copy', 'cut'].forEach(function (n) { document.addEventListener(n, cegah, true); });
+  document.addEventListener('keydown', function (e) { if ((e.ctrlKey || e.metaKey) && (e.key === 'u' || e.key === 'U')) e.preventDefault(); }, true);
+})();
+</script>
+</head>
+<body>
+<div id="stage">
+  <canvas id="dunia" width="1280" height="720"></canvas>
+  <div id="scene-root"></div>
+  <div id="cover"></div>
+</div>
+<div id="rotate"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="30" y="8" width="40" height="84" rx="8" fill="none" stroke="#FBF3E1" stroke-width="6"/><circle cx="50" cy="80" r="4" fill="#FBF3E1"/><path d="M84 40a30 30 0 0 1-10 34" fill="none" stroke="#E8A92A" stroke-width="6" stroke-linecap="round"/></svg><div id="rotate-text"></div></div>
+<script src="js/data/strings.js"></script>
+<script src="js/data/assets.js"></script>
+<script src="js/data/aset_img.js"></script>
+<script src="js/data/aset_video.js"></script>
+<script src="js/data/aset_audio.js"></script>
+<script src="js/data/aset_sfx.js"></script>
+<script src="js/data/halaman.js"></script>
+<script src="js/data/naskah.js"></script>
+<script src="js/data/naskah2.js"></script>
+<script src="js/data/soal.js"></script>
+<script src="js/data/soal2.js"></script>
+<script src="js/data/glosarium.js"></script>
+<script src="js/data/kamus.js"></script>
+<script src="js/data/arti_jawaban.js"></script>
+<script src="config/kualitas.js"></script>
+<script src="config/suara.js"></script>
+<script src="config/guru.js"></script>
+<script src="js/engine/vendor/three.min.js"></script>
+<script src="js/engine/util.js"></script>
+<script src="js/engine/tween.js"></script>
+<script src="js/engine/save.js"></script>
+<script src="js/engine/audio.js"></script>
+<script src="js/engine/scene.js"></script>
+<script src="js/engine/fullscreen.js"></script>
+<script src="js/engine/input.js"></script>
+<script src="js/engine/ui.js"></script>
+<script src="js/engine/video.js"></script>
+<script src="js/engine/muat.js"></script>
+<script src="js/engine/dunia/warna.js"></script>
+<script src="js/engine/dunia/rakit.js"></script>
+<script src="js/engine/dunia/aset3d.js"></script>
+<script src="js/engine/dunia/kertas.js"></script>
+<script src="js/engine/dunia/benda.js"></script>
+<script src="js/engine/dunia/medan.js"></script>
+<script src="js/engine/dunia/aktor.js"></script>
+<script src="js/engine/dunia/raja.js"></script>
+<script src="js/engine/dunia/kupu.js"></script>
+<script src="js/engine/dunia/partikel.js"></script>
+<script src="js/engine/dunia/dunia.js"></script>
+<script src="js/engine/baca.js"></script>
+<script src="js/engine/tanya.js"></script>
+<script src="js/engine/lensa.js"></script>
+<script src="js/engine/cerita.js"></script>
+<script src="js/scenes/arena.js"></script>
+<script src="js/scenes/zona_perpus.js"></script>
+<script src="js/scenes/zona_desa.js"></script>
+<script src="js/scenes/zona_lereng.js"></script>
+<script src="js/scenes/zona_puncak.js"></script>
+<script src="js/scenes/zona_lembah.js"></script>
+<script src="js/scenes/bab_umum.js"></script>
+<script src="js/scenes/checkpoint.js"></script>
+<script src="js/scenes/storylens.js"></script>
+<script src="js/scenes/info.js"></script>
+<script src="js/scenes/judul.js"></script>
+<script src="js/scenes/buat.js"></script>
+<script src="js/scenes/prolog.js"></script>
+<script src="js/scenes/bab1.js"></script>
+<script src="js/scenes/bab2.js"></script>
+<script src="js/scenes/bab3.js"></script>
+<script src="js/scenes/bab4.js"></script>
+<script src="js/scenes/epilog.js"></script>
+<script src="js/scenes/hasil.js"></script>
+<script src="js/scenes/guru.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
