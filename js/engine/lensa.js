@@ -88,6 +88,11 @@
     },
     update: function (dt) {
       var T = Warna.U.uWaktu.value, kotak = [];
+      /* papan misi kiri atas (tingginya ikut teks misi dan mode ringkas): label harus di bawahnya */
+      var M = Lensa.arena && Lensa.arena.elMisi, mKanan = 0, mBawah = 0;
+      if (Lensa.aktif && M && M.offsetParent !== null) { mKanan = M.offsetLeft + M.offsetWidth + 8; mBawah = M.offsetTop + M.offsetHeight + 8; }
+      /* y = tepi bawah label; sah bila label tidak tertutup papan misi, ikon kanan atas, atau balon */
+      function sah(y, kiri, kanan, h) { return y - h >= 60 && y <= 568 && !(kiri < mKanan && y - h < mBawah) && !(kanan > 880 && y - h < 100); }
       for (var i = 0; i < Lensa.daftar.length; i++) {
         var p = Lensa.daftar[i];
         if (p.spr) { var k = UI.kurangi ? 1 : 1 + Math.sin(T * 3 + i) * 0.15; p.spr.scale.set((1.1 * k + 0.4), (1.1 * k + 0.4), 1); p.spr.visible = !Lensa.aktif; }
@@ -99,17 +104,22 @@
         /* label tidak boleh masuk di bawah papan misi, ikon kanan atas, atau balon */
         if (!p.w && !luar) { p.el.style.display = ''; p.w = p.el.offsetWidth; p.h = p.el.offsetHeight; }
         var kiri = ls.x - (p.w || 0) / 2, kanan = ls.x + (p.w || 0) / 2;
-        if (kiri < 560 && ls.y < 236) ls.y = 236; if (kanan > 880 && ls.y < 120) ls.y = 120; if (ls.y > 568) ls.y = 568;
+        if (kiri < mKanan && ls.y - (p.h || 0) < mBawah) ls.y = mBawah + (p.h || 0); if (kanan > 880 && ls.y - (p.h || 0) < 100) ls.y = 100 + (p.h || 0); if (ls.y > 568) ls.y = 568;
         p.el.style.display = luar ? 'none' : '';
-        /* label yang bertabrakan dengan label sebelumnya ditumpuk di atasnya, supaya semua tetap terbaca dan bisa diketuk */
+        /* label yang bertabrakan dengan label sebelumnya dipindah ke posisi kosong terdekat (di atas atau di bawah label lain),
+           supaya semua tetap terbaca dan bisa diketuk. Semua calon diperiksa terhadap semua label, jadi tidak bolak-balik di antara dua label. */
         if (!luar) {
           if (!p.w) { p.w = p.el.offsetWidth; p.h = p.el.offsetHeight; }
-          for (var n = 0; n < 4; n++) {
-            var tabrak = null;
-            for (var j = 0; j < kotak.length; j++) { var q = kotak[j]; if (Math.abs(q.x - ls.x) < (q.w + p.w) / 2 + 6 && ls.y > q.y - q.h - 4 && ls.y - p.h < q.y + 4) { tabrak = q; break; } }
-            if (!tabrak) break;
-            ls.y = tabrak.y - tabrak.h - 8 - p.h < 60 ? tabrak.y + p.h + 8 : tabrak.y - tabrak.h - 8;   // tidak ada ruang di atas: taruh di bawah
+          var y0 = ls.y, calon = [y0], terbaik = null;
+          for (var j = 0; j < kotak.length; j++) calon.push(kotak[j].y - kotak[j].h - 8, kotak[j].y + p.h + 8);
+          for (var c = 0; c < calon.length; c++) {
+            var y = calon[c];
+            if (!sah(y, kiri, kanan, p.h)) continue;
+            var bebas = true;
+            for (var m = 0; m < kotak.length && bebas; m++) { var q = kotak[m]; if (Math.abs(q.x - ls.x) < (q.w + p.w) / 2 + 6 && y > q.y - q.h - 4 && y - p.h < q.y + 4) bebas = false; }
+            if (bebas && (terbaik === null || Math.abs(y - y0) < Math.abs(terbaik - y0))) terbaik = y;
           }
+          if (terbaik !== null) ls.y = terbaik;
           kotak.push({ x: ls.x, y: ls.y, w: p.w, h: p.h });
         }
         p.el.style.transform = 'translate(' + ls.x.toFixed(1) + 'px,' + ls.y.toFixed(1) + 'px) translate(-50%,-100%)';
